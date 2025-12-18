@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripture Master</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="app">
+        <h1>Scripture Master</h1>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h2>Game Settings</h2>
+
+
+
+            <div class="settings-group">
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty">
+                    <option value="progressive">Progressive (Default)</option>
+                    <option value="simple">Simple</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="settings-group">
+                <label for="timer">Time Limit per Question</label>
+                <select id="timer">
+                    <option value="30">30 Seconds</option>
+                    <option value="15">15 Seconds</option>
+                    <option value="45">45 Seconds</option>
+                    <option value="60">60 Seconds</option>
+                </select>
+            </div>
+
+            <div class="settings-group">
+                <label for="player-name">Player Name</label>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+            </div>
+
+            <button id="start-btn" class="btn">Start Game</button>
+
+            <div class="leaderboard-container">
+                <h3>Top 3 Leaderboard</h3>
+                <ul id="leaderboard-list">
+                    <!-- Leaderboard items will be injected here -->
+                    <li class="empty-leaderboard">No records yet. Be the first!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="stats-bar">
+                <span id="score-tracker">Score: 0</span>
+                <span id="lives-tracker">Lives: 3</span>
+                <span id="question-tracker">Question: 1</span>
+            </div>
+
+            <div class="timer-bar">
+                <div id="timer-fill" class="timer-fill"></div>
+            </div>
+
+            <div id="verse-container">
+                <p id="verse-text" class="verse-display">"Loading scripture..."</p>
+            </div>
+
+            <div id="options-container" class="options-grid">
+                <!-- Options will be injected here -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h2>Game Over!</h2>
+            <div class="score-display" id="final-score">0</div>
+            <p class="high-score">High Score: <span id="high-score-display">0</span></p>
+
+            <div class="leaderboard-container mini-leaderboard">
+                <h3>Leaderboard</h3>
+                <ul id="results-leaderboard-list"></ul>
+            </div>
+
+            <div id="feedback-message" style="text-align: center; margin-bottom: 2rem;">
+                Great job!
+            </div>
+
+            <button id="restart-btn" class="btn">Play Again</button>
+            <button id="home-btn" class="btn" style="margin-top: 1rem; background-color: var(--secondary-color);">Main
+                Menu</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
